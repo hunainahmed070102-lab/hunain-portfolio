@@ -51,19 +51,43 @@ export default function HeroSection() {
       }
     }
 
-    if (v) {
+    const tryPlay = () => {
+      if (!v) return
+      v.defaultMuted = true
       v.muted = true
+      v.playsInline = true
+      if (v.paused) {
+        const playPromise = v.play()
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Autoplay blocked or interrupted — keep poster visible and reveal hero cleanly
+            markReady()
+          })
+        }
+      }
+    }
+
+    const handleReadyEvent = () => {
+      tryPlay()
+      onFramePainted()
+    }
+
+    const handleError = () => {
+      // Video failed to load — fall back cleanly to poster + Hero content
+      markReady()
+    }
+
+    if (v) {
       v.addEventListener("playing", onFramePainted, { once: true })
-      v.addEventListener("loadeddata", onFramePainted, { once: true })
+      v.addEventListener("loadeddata", handleReadyEvent)
+      v.addEventListener("canplay", handleReadyEvent)
+      v.addEventListener("error", handleError)
+
+      tryPlay()
 
       if (v.readyState >= 3) {
         onFramePainted()
       }
-
-      v.play().catch(() => {
-        // Autoplay blocked — still reveal cleanly
-        markReady()
-      })
     }
 
     return () => {
@@ -71,7 +95,9 @@ export default function HeroSection() {
       clearTimeout(settleTimer)
       if (v) {
         v.removeEventListener("playing", onFramePainted)
-        v.removeEventListener("loadeddata", onFramePainted)
+        v.removeEventListener("loadeddata", handleReadyEvent)
+        v.removeEventListener("canplay", handleReadyEvent)
+        v.removeEventListener("error", handleError)
       }
     }
   }, [])
@@ -124,6 +150,7 @@ export default function HeroSection() {
 
       <video
         ref={videoRef}
+        src="/hero.mp4"
         autoPlay
         muted
         loop
@@ -132,9 +159,7 @@ export default function HeroSection() {
         poster="/hero-poster.webp"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src="/hero.mp4" type="video/mp4" />
-      </video>
+      />
 
       <div
         aria-hidden="true"
