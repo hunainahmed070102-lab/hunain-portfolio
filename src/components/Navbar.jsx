@@ -71,11 +71,13 @@ export default function Navbar({ activeSection, onNavClick }) {
             style={{ aspectRatio: "42 / 34" }}
           >
             <img
-              src="/logo/logo-white-solid-192.png"
-              srcSet="/logo/logo-white-solid-192.png 1x, /logo/logo-white-solid-512.png 2.5x"
+              src="/logo/logo-white-solid-192.webp"
+              srcSet="/logo/logo-white-solid-192.webp 1x, /logo/logo-white-solid-512.webp 2.5x"
               alt="Hunain Ahmed logo"
               width={192}
               height={192}
+              fetchPriority="high"
+              decoding="async"
               draggable={false}
               className="absolute select-none"
               style={{
@@ -147,11 +149,13 @@ export default function Navbar({ activeSection, onNavClick }) {
             style={{ aspectRatio: "42 / 34" }}
           >
             <img
-              src="/logo/logo-white-solid-192.png"
-              srcSet="/logo/logo-white-solid-192.png 1x, /logo/logo-white-solid-512.png 2.5x"
+              src="/logo/logo-white-solid-192.webp"
+              srcSet="/logo/logo-white-solid-192.webp 1x, /logo/logo-white-solid-512.webp 2.5x"
               alt="Hunain Ahmed logo"
               width={192}
               height={192}
+              fetchPriority="high"
+              decoding="async"
               draggable={false}
               className="absolute select-none"
               style={{

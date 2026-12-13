@@ -129,6 +129,7 @@ export default function HeroSection() {
         loop
         playsInline
         preload="auto"
+        poster="/hero-poster.webp"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
       >

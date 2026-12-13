@@ -70,10 +70,10 @@ export default function AboutSection() {
           transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
         >
           <img
-            src={encodeURI("/Orange Lanyard ID Badge Mockup.png")}
+            src="/about-badge.webp"
             alt="Hunain Ahmed — MERN Stack Developer ID Badge"
-            width={1082}
-            height={1453}
+            width={840}
+            height={1128}
             className="about-badge-img"
             loading="lazy"
             decoding="async"
